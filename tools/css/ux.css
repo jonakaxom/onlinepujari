@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Online Pujari: tokens and base (unslop pass 1-5)
+   Direction: devout, warm, unhurried, exact. World: the puja room (brass, marigold, kumkum, cream paper).
+   Neutrals are a warm ramp. One accent: saffron. Everything else is quiet.
+   ========================================================================== */
+:root{
+  color-scheme:light;
+  /* ============ LAYER 1: PRIMITIVES (raw values, never used directly in components) ============ */
+  --p-saffron-50:#fff4e5;--p-saffron-100:#ffe3c2;--p-saffron-300:#ffb26b;--p-saffron-500:#f97316;--p-saffron-700:#c2410c;--p-saffron-800:#9a3412;
+  --p-kumkum-50:#fff0f2;--p-kumkum-100:#ffdfe5;--p-kumkum-500:#e11d48;--p-kumkum-700:#be123c;--p-kumkum-800:#9f1239;
+  --p-marigold-50:#fffbeb;--p-marigold-100:#fef0c3;--p-marigold-400:#fbbf24;--p-marigold-500:#f59e0b;--p-marigold-800:#92400e;
+  --p-leaf-50:#ecfdf3;--p-leaf-100:#d3f5e1;--p-leaf-500:#16a34a;--p-leaf-700:#166534;
+  --p-peacock-50:#e8f8fa;--p-peacock-100:#c9eef2;--p-peacock-500:#0891b2;--p-peacock-700:#0e5e73;
+  --p-royal-50:#f3edff;--p-royal-100:#e4d9fd;--p-royal-500:#7c3aed;--p-royal-700:#5b21b6;
+  --p-plum-950:#1d0d27;--p-plum-900:#2a1233;--p-plum-700:#4a1d5c;--p-plum-100:#f0e6f4;
+  /* ============ LAYER 2: SEMANTIC (what a colour is for) ============ */
+  --bg:#fff7ed;--card:#ffffff;--raised:#ffeed8;
+  --hair:rgba(74,29,92,.10);--hair-2:rgba(74,29,92,.22);
+  --text:#2a1233;--text-2:#55405f;--muted:#6c5877;
+  --acc:var(--p-saffron-700);--acc-h:var(--p-saffron-800);--acc-text:#a8380a;--on-acc:#ffffff;
+  --acc-2:var(--p-kumkum-700);--acc-3:var(--p-marigold-400);
+  --pos:var(--p-leaf-500);--pos-text:var(--p-leaf-700);--neg:#dc2626;--neg-text:#b42318;
+  --inv-bg:var(--p-plum-900);--inv-text:#f7ecf9;--inv-muted:#cdb9d6;--inv-hair:rgba(247,236,249,.16);--inv-raised:rgba(247,236,249,.08);
+  --hdr-bg:rgba(255,247,237,.88);--ring:var(--p-plum-700);
+  --sel-bg:#ffd2a8;--sel-text:#2a1233;--acc-hover-text:#9a3412;--acc-on-dark:#ffb26b;
+  /* six tones: used to colour-code categories, languages, festivals and pandits consistently
+     --t-*: strong fill (decorative only)   --t-*-soft: tinted surface   --t-*-ink: text/icon on the soft surface (>= 4.5:1) */
+  --t1:var(--p-saffron-500);--t1-soft:var(--p-saffron-100);--t1-ink:var(--p-saffron-800);
+  --t2:var(--p-kumkum-500);--t2-soft:var(--p-kumkum-100);--t2-ink:var(--p-kumkum-800);
+  --t3:var(--p-marigold-500);--t3-soft:var(--p-marigold-100);--t3-ink:var(--p-marigold-800);
+  --t4:var(--p-leaf-500);--t4-soft:var(--p-leaf-100);--t4-ink:var(--p-leaf-700);
+  --t5:var(--p-peacock-500);--t5-soft:var(--p-peacock-100);--t5-ink:var(--p-peacock-700);
+  --t6:var(--p-royal-500);--t6-soft:var(--p-royal-100);--t6-ink:var(--p-royal-700);
+  /* depth: soft, warm, coloured by the plum ink rather than black */
+  --sh-1:0 1px 2px rgba(74,29,92,.06),0 2px 8px rgba(74,29,92,.05);--sh-2:0 12px 32px rgba(74,29,92,.12);
+  --glow:0 10px 30px rgba(194,65,12,.22);
+  /* scales */
+  --r-ctl:12px;--r-card:18px;--r-panel:24px;--r:12px;
+  --s-sec:clamp(56px,8vw,96px);--w-max:1200px;--pad-x:clamp(16px,4vw,32px);
+  --d:180ms;--d-slow:600ms;--ease:cubic-bezier(.22,1,.36,1);
+  --f-body:Mukta,"Noto Sans Devanagari","Segoe UI",system-ui,sans-serif;
+  --f-display:Eczar,"Noto Serif Devanagari",Georgia,serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --wave:none;
+  /* legacy names still used in inline styles of generated pages */
+  --ink:var(--text);--mut:var(--text-2);--soft:var(--raised);--line:var(--hair);--saf:var(--acc-text);--gold:var(--acc);--dusk:var(--inv-bg);
+  /* ============ LAYER 3: COMPONENT tokens ============ */
+  --btn-bg:linear-gradient(135deg,var(--p-saffron-700),var(--p-kumkum-700));--btn-bg-h:linear-gradient(135deg,var(--p-saffron-800),var(--p-kumkum-800));
+  --hero-bg:radial-gradient(60% 70% at 85% 10%,var(--p-marigold-100),transparent 70%),radial-gradient(50% 60% at 5% 90%,var(--p-kumkum-100),transparent 70%),linear-gradient(180deg,#fff3e2,#fff7ed);
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#150a1c;--card:#1f1129;--raised:#2b1a38;
+  --hair:rgba(247,236,249,.09);--hair-2:rgba(247,236,249,.20);
+  --text:#f7ecf9;--text-2:#cdb9d6;--muted:#ab94b7;
+  --acc:var(--p-saffron-700);--acc-h:#d4521a;--acc-text:#ffa96b;--on-acc:#ffffff;
+  --pos:#4cc38a;--pos-text:#5bd69a;--neg:#ff6b72;--neg-text:#ff8a8f;
+  --inv-bg:#0d0613;--inv-text:#f7ecf9;--inv-muted:#b9a3c4;--inv-hair:rgba(247,236,249,.14);--inv-raised:rgba(247,236,249,.07);
+  --hdr-bg:rgba(21,10,28,.86);--ring:#ffd2a8;
+  --sel-bg:#6b2c12;--sel-text:#f7ecf9;--acc-hover-text:#ffc7a0;
+  --t1-soft:#3a1f12;--t1-ink:#ffb98a;--t2-soft:#3d1522;--t2-ink:#ff9fb3;--t3-soft:#3a2a0b;--t3-ink:#ffd277;
+  --t4-soft:#10301f;--t4-ink:#7fe0a8;--t5-soft:#0d2f37;--t5-ink:#7fdbea;--t6-soft:#2a1d4d;--t6-ink:#c4adff;
+  --sh-1:none;--sh-2:0 12px 32px rgba(0,0,0,.45);--glow:0 10px 30px rgba(249,115,22,.25);
+  --hero-bg:radial-gradient(60% 70% at 85% 10%,#3a1f12,transparent 70%),radial-gradient(50% 60% at 5% 90%,#3d1522,transparent 70%),linear-gradient(180deg,#1b0e24,#150a1c);
+}
+
+/* ---------- base ---------- */
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--f-body);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+img,svg,video{max-width:100%}img{height:auto}
+::selection{background:var(--sel-bg);color:var(--sel-text)}
+[id]{scroll-margin-top:96px}
+a{color:var(--acc-text);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--acc-hover-text)}
+:focus-visible{outline:2px solid var(--ring);outline-offset:3px;border-radius:6px}
+:focus:not(:focus-visible){outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-64px;z-index:999;background:var(--inv-bg);color:var(--inv-text);padding:12px 16px;border-radius:var(--r-ctl);transition:top var(--d) var(--ease)}
+.skip:focus{top:12px}
+
+/* ---------- type: display serif for large headlines only, Mukta for everything else ---------- */
+h1,h2,h3,h4,h5{margin:0;color:var(--text);text-wrap:balance}
+h1,h2{font-family:var(--f-display);font-weight:500}
+h3,h4,h5,.wiz-t{font-family:var(--f-body);font-weight:600}
+h1{font-size:clamp(2.25rem,1.2rem + 3.6vw,4rem);line-height:1.06;letter-spacing:-.02em}
+h2{font-size:clamp(1.75rem,1.2rem + 1.6vw,2.5rem);line-height:1.15;letter-spacing:-.01em}
+h3{font-size:1.125rem;line-height:1.35}
+h4{font-size:1rem;line-height:1.4}
+p,li{text-wrap:pretty}
+p{margin:0 0 16px}
+small,.small{font-size:.8125rem;line-height:1.5}
+.num,time b,.tn{font-variant-numeric:tabular-nums}
+
+/* ---------- reveal: one short fade and rise, no flying cards ---------- */
+.js .rv{opacity:0;transform:translateY(8px);transition:opacity 320ms var(--ease),transform 320ms var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition-duration:.01ms!important}
+  .js .rv{opacity:1!important;transform:none!important}
+}
+@media print{header.top,.announce,.fab,.sticky,footer{display:none!important}body{background:#fff;color:#000}}

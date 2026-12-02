@@ -49,7 +49,7 @@ async home(ctx){
   bks.filter(b=>["accepted","completed"].includes(b.status)).forEach(b=>{const m=months.find(x=>b.date.startsWith(x.k));if(m)m.n++});const mx=Math.max(1,...months.map(m=>m.n));
   const chart=el("section",{class:"card"},el("h2",{},"Pujas by month"),el("p",{class:"sub"},"Confirmed and completed pujas, last 6 months"),
     el("div",{class:"bars",role:"img","aria-label":"Pujas per month: "+months.map(m=>m.l+" "+m.n).join(", ")},months.map(m=>el("div",{class:"bar"},el("b",{},m.n),el("i",{style:`height:${Math.max(4,m.n/mx*100)}%`}),el("span",{},m.l)))));
-  const prof=el("section",{class:"card"},el("h2",{},"Profile strength: "+c.pct+"%"),el("div",{class:"meter",role:"progressbar","aria-valuenow":c.pct,"aria-valuemin":0,"aria-valuemax":100},el("i",{style:"width:"+c.pct+"%"})),
+  const prof=el("section",{class:"card"},el("h2",{},"Profile strength: "+c.pct+"%"),el("div",{class:"meter",role:"progressbar","aria-label":"Profile strength","aria-valuenow":c.pct,"aria-valuemin":0,"aria-valuemax":100},el("i",{style:"width:"+c.pct+"%"})),
     el("ul",{class:"todo"},c.items.map(([l,ok])=>el("li",{class:ok?"ok":""},ic(ok?"check":"x",18),l))),c.pct<100?el("div",{class:"acts"},el("a",{class:"btn sm",href:"#/profile"},"Improve profile")):null);
   const inbox=pend.length?el("section",{class:"card"},el("div",{class:"card-h"},el("h2",{},"Waiting for your reply"),pend.length>2?el("a",{href:"#/requests"},"See all "+pend.length):null),pend.slice(0,2).map(b=>reqCard(b,ctx))):null;
   return [pageHead("Overview","Your pandit dashboard at a glance"),banner,hero,inbox,stats,stats2,el("div",{class:"grid g2 top"},chart,prof)]},

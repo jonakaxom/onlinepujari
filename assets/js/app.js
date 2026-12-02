@@ -1,9 +1,19 @@
-const WA="919999999999"; // TODO: your WhatsApp number with country code
-document.querySelector('.menu')?.addEventListener('click',e=>{const n=document.querySelector('nav');n.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',n.classList.contains('open'))});
+const WA="919999999999"; // generated from PHONE in tools/build.py
+(()=>{const m=document.querySelector('.menu'),n=document.querySelector('header nav')||document.querySelector('nav');if(!m||!n)return;
+  n.id=n.id||'site-nav';m.setAttribute('aria-controls',n.id);
+  const set=o=>{n.classList.toggle('open',o);m.setAttribute('aria-expanded',o)};
+  m.addEventListener('click',()=>set(!n.classList.contains('open')));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);m.focus()}});
+  document.addEventListener('click',e=>{if(n.classList.contains('open')&&!n.contains(e.target)&&!m.contains(e.target))set(false)});
+  n.addEventListener('click',e=>{if(e.target.closest('a[href]')&&!e.target.closest('.ddb'))set(false)});
+  /* desktop mega menu: Escape dismisses it (WCAG 1.4.13) until the pointer or focus leaves */
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=document.activeElement?.closest?.('.dd')||document.querySelector('.dd:hover');if(d){d.classList.add('esc');const b=d.querySelector('.ddb');b&&b!==document.activeElement&&d.contains(document.activeElement)&&b.focus()}});
+  document.querySelectorAll('.dd').forEach(d=>{const r=()=>d.classList.remove('esc');d.addEventListener('mouseleave',r);d.addEventListener('focusout',e=>{if(!d.contains(e.relatedTarget))r()})});
+})();
 document.querySelectorAll('form.book').forEach(f=>{
   const fs=[...f.querySelectorAll('fieldset')],dots=[...f.querySelectorAll('.dots i')];let n=+f.dataset.start||1;
   const show=k=>{n=k;fs.forEach((x,i)=>x.classList.toggle('on',i===k-1));dots.forEach((d,i)=>d.classList.toggle('on',i<k))};show(n);
-  const d=f.querySelector('[name=date]');if(d)d.min=new Date().toISOString().slice(0,10);
+  const d=f.querySelector('[name=date]');if(d)d.min=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
   const q=new URLSearchParams(location.search).get('puja');if(q){const r=[...f.querySelectorAll('[name=puja]')].find(x=>x.value===q);if(r){r.checked=true;show(2)}}
   const ok=()=>{const cur=fs[n-1],bad=[...cur.querySelectorAll('input,select')].find(x=>x.type!=='radio'&&!x.checkValidity())||(n===1&&!f.querySelector('[name=puja]:checked')?{}:null);
     if(bad){cur.querySelector('.err').textContent=n===1?'Please choose a puja.':'Please fill the highlighted field correctly.';bad.focus?.();return false}cur.querySelector('.err').textContent='';return true};

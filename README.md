@@ -66,3 +66,10 @@ The supplied brand kit is kept next to the site folder (`brand-assets/`, not dep
 - `ds.css`: spacing/shape/motion tokens, unified brand gradient, SVG icons instead of emoji, 48px buttons and form controls, visible focus rings, reduced-motion support, print rules, contrast fixes.
 - Templates (`tools/build.py`): every form label is linked to its field, landmarks added (announcement bar and quick-actions are `<aside>`), heading outline fixed, decorative glyphs hidden from assistive tech, call link has an accessible name.
 - Automated axe-core audit (7 page types, desktop + mobile): 80 findings before, 0-1 after.
+
+## v16: unslop redesign
+Whole site (public pages, login, customer / pandit / admin dashboards) rebuilt on one design system. See `docs/DESIGN.md`. CSS now lives in `tools/css/` and is compiled by `tools/build_css.py`; `assets/css/site.css` and `app.css` are generated. Login and dashboards also show a clear message (with Try again) when the Firebase script cannot load, instead of "Loading…" forever.
+Still to set before launch: your real phone / WhatsApp number (`PHONE` in tools/build.py, which also sets the WhatsApp number in app.js), office address and email.
+
+## v17: colourful redesign with effects
+Public pages, login and dashboards now use the six-tone festive palette and the effects described in `docs/DESIGN.md`. New files: `tools/css/ux-color.css`, `tools/css/ux-app-color.css`, `assets/js/fx.js`. Run `python3 tools/build.py` after editing anything in `tools/css/`.

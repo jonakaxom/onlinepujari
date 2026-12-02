@@ -13,11 +13,11 @@ def page(fn,title,js):
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"><link rel="modulepreload" href="../assets/js/firebase-config.js"><link rel="modulepreload" href="../assets/js/auth.js"><link rel="modulepreload" href="../assets/js/ui.js">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Eczar:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/dash.css"></head><body>
-<div id="app"><p style="padding:40px;font-family:sans-serif">Loading…</p></div>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600&family=Eczar:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/app.css"></head><body>
+<div id="app"><p class="boot" data-loading>Loading…</p><noscript><p class="boot">This page needs JavaScript to sign you in.</p></noscript></div>
 <noscript><p style="padding:24px;font-family:sans-serif">Please enable JavaScript to use your account.</p></noscript>
-<script type="module" src="../assets/js/{js}.js"></script></body></html>''')
+<script src="../assets/js/guard.js"></script><script type="module" src="../assets/js/{js}.js"></script></body></html>''')
 page("login.html","Login","login")
 page("dashboard.html","My Account","customer")
 page("pandit.html","Pandit Dashboard","pandit")
